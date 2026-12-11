@@ -367,6 +367,10 @@ export const projects: Project[] = [
         body: "Positions use multiple targets and stop-loss mechanisms, and risk management is part of the strategy definition rather than an afterthought.",
       },
       {
+        heading: "Designed around fees",
+        body: "In Indian crypto markets every sell carries 1% TDS on top of exchange fees, so a round trip costs over 1.1%. That rules out scalping and shapes the crypto strategy: a 3-day swing approach where a weekly screener narrows hundreds of USDT pairs to roughly 20 to 25 coins by volatility, trend persistence, liquidity and an ATR cap, per-coin XGBoost models with their own thresholds estimate whether price will be higher in three days, and ATR-based stop-loss and targets adapt to each coin's volatility.",
+      },
+      {
         heading: "Data engineering and evaluation",
         body: "Automated ETL feeds a PostgreSQL research database. Every idea goes through backtesting and walk-forward optimisation before it runs anywhere, including in paper trading.",
       },
@@ -388,6 +392,7 @@ export const projects: Project[] = [
       "Hands-on practice with ML for selection and prediction.",
       "A test bed for risk-management techniques.",
     ],
+    reading: read("crypto-swing"),
     note: "Independent research only. Results come from backtesting and paper trading. Nothing here represents live investment performance or investment advice, and no profitability is claimed.",
   },
 ];

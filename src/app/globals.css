@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens. Dark is the default; `html.light` swaps the palette.
+   Design tokens. Light is the default (html.light, set in layout); without it the dark palette applies.
    One accent (amber) used sparingly for state and emphasis.
 ------------------------------------------------------------------- */
 :root {

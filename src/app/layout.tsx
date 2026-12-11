@@ -57,15 +57,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: dark)", color: "#f4f2ed" },
     { media: "(prefers-color-scheme: light)", color: "#f4f2ed" },
   ],
   width: "device-width",
   initialScale: 1,
 };
 
-// Applies the saved theme before first paint to avoid a flash. Dark is the default.
-const themeScript = `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}`;
+// Applies the saved theme before first paint to avoid a flash. Light is the default.
+const themeScript = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -80,7 +80,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`light ${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* If JavaScript is unavailable, show all content instead of leaving entrance animations hidden. */}

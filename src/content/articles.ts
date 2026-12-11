@@ -7,7 +7,7 @@ export type Article = {
   title: string;
   description: string;
   date: string; // ISO date "YYYY-MM-DD"
-  category: "Platform engineering" | "Release engineering" | "Automation" | "AI";
+  category: "Platform engineering" | "Release engineering" | "Automation" | "AI" | "Quant research";
   url: string;
   placeholder?: boolean;
 };
@@ -66,6 +66,15 @@ export const articles: Article[] = [
     date: "2026-04-30",
     category: "Platform engineering",
     url: "https://www.linkedin.com/pulse/from-static-rules-dynamic-ownership-extending-codeowners-gaurav-anand-kedxf/",
+  },
+  {
+    key: "crypto-swing",
+    title: "Built an AI-Powered Crypto Swing Trader for the Indian Market",
+    description:
+      "Independent research: a fee-aware 3-day swing strategy with a weekly screener, per-coin XGBoost models, walk-forward validation and ATR-based risk levels, evaluated by paper trading and an out-of-sample backtest.",
+    date: "2026-04-17",
+    category: "Quant research",
+    url: "https://www.linkedin.com/pulse/built-ai-powered-crypto-swing-trader-indian-market-heres-gaurav-anand-hb6oc/",
   },
   {
     key: "ci-logs",
