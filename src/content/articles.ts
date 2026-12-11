@@ -41,6 +41,15 @@ export const articles: Article[] = [
     url: "https://www.linkedin.com/pulse/hundreds-prs-dozens-projects-one-monorepo-how-i-made-github-anand-sbrsc/",
   },
   {
+    key: "codeowners-phase-2",
+    title: "CodeOwners, Phase 2: Picking the Right Reviewer Without Burning Them Out",
+    description:
+      "Why picking the top expert backfired, weighted random selection seeded by the PR number, a floating-point underflow that made \"random\" alphabetical, and API guardrails for large PRs.",
+    date: "2026-09-29",
+    category: "Platform engineering",
+    url: "https://www.linkedin.com/pulse/codeowners-phase-2-picking-right-reviewer-without-burning-anand-ofhkc/",
+  },
+  {
     key: "guardrail",
     title: "How I Rebuilt a Critical Release Guardrail After a GitHub Migration Broke It",
     description:

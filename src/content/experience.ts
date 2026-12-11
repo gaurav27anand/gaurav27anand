@@ -126,8 +126,8 @@ export const journey: JourneyEntry[] = [
   {
     chapter: "01",
     headline: "Where automation became a habit",
-    period: "Aug 2014 — Nov 2018",
-    duration: "4 yrs 3 mos",
+    period: "Oct 2014 — Nov 2018",
+    duration: "4 yrs 1 mo",
     organisation: "Accenture",
     team: "Noida · Bengaluru",
     role: "Application Development Analyst",

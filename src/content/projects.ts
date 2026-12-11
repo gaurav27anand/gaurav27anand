@@ -150,7 +150,11 @@ export const projects: Project[] = [
       },
       {
         heading: "Intelligent reviewer assignment",
-        body: "Each rule can specify how many reviewers are required, and reviewers can be selected at random from the eligible owners to spread review load. Selection can also be history-aware: candidates are ranked by their commits to the affected code with exponential decay (a three-month half-life), so recent contributors outrank people who last touched it long ago.",
+        body: "Each rule can specify how many reviewers are required, and reviewers can be selected at random from the eligible owners to spread review load. Selection can also be history-aware: candidates are ranked by their commits to the affected code with exponential decay (a three-month half-life), so recent contributors outrank people who last touched it long ago. Picking the top scorers alone would overload the same experts and lock out newcomers, so the selection is weighted random (weight = 1 + history score): experts are more likely to be chosen, never guaranteed, and someone with no history still gets reviews. The draw is seeded by the PR number, so re-running the workflow on the same PR picks the same people, and keys are computed in log space after a floating-point underflow quietly turned the \"random\" pick into alphabetical order.",
+      },
+      {
+        heading: "Bounded cost, off the critical path",
+        body: "Large PRs can touch hundreds of files, so history lookups are capped per team and per run, share a cache, and a failed lookup simply contributes no history. If a team is small enough that everyone would be picked anyway, no history is fetched at all. Reviewer assignment is a convenience layer: if it fails, the PR still gets its real ownership and validation checks.",
       },
       {
         heading: "Context-aware approvals",
@@ -179,7 +183,7 @@ export const projects: Project[] = [
         { label: "PR opened", detail: "Changed paths are collected" },
         { label: "Match rules", detail: "Path-based ownership rules for the repo" },
         { label: "Resolve owners", detail: "Rules map to LDAP groups" },
-        { label: "Select", detail: "N reviewers picked at random from owners" },
+        { label: "Select", detail: "Weighted random pick, seeded by the PR number" },
         { label: "Label", detail: "Labels applied from touched paths" },
         { label: "Audit", detail: "Assignments and overrides are recorded" },
       ],
@@ -189,10 +193,11 @@ export const projects: Project[] = [
       "Replaced Bitbucket's CodeOwners functionality for the migrated monorepo.",
       "Ownership tied to directory groups rather than static username lists.",
       "Review load spread across eligible owners through random selection.",
+      "Expertise preferred without overloading experts or locking out new engineers.",
       "Break-glass and override paths that remain fully auditable.",
       "PRs filterable by project, team, build status and override use.",
     ],
-    reading: read("codeowners", "pr-labels", "check-run-403"),
+    reading: read("codeowners", "codeowners-phase-2", "pr-labels", "check-run-403"),
     note: "The walkthrough on this page is a conceptual illustration of the model, not the platform's actual interface, configuration format or code.",
   },
   {
